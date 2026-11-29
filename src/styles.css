@@ -500,3 +500,51 @@ h1, h2 { margin: 0; }
   cursor: pointer;
 }
 .color-custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+
+/* 日々のメモ */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+  color: var(--text-2);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 12px 0;
+  font-size: 16px;
+  color: var(--text);
+  outline: none;
+}
+.search-count { margin-bottom: 12px; }
+.note-pick { background: var(--accent-soft); border-radius: 14px; padding: 14px 16px 8px; margin-bottom: 20px; }
+.note-pick-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.note-pick-label { font-weight: 700; color: var(--accent); font-size: 14px; }
+.note-pick-date { border: 0; background: transparent; color: var(--text-2); font-size: 13px; padding: 4px 0; text-decoration: underline; }
+.note-pick .note-body { font-size: 17px; }
+.note-pick .link-btn { padding: 0; }
+.note-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: var(--text);
+  font: inherit;
+}
+.note-meta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+.note-date { font-weight: 700; }
+.note-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; font-size: 16px; margin: 0; }
+.note-input { line-height: 1.7; }

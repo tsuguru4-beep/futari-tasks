@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { backend } from './backend';
-import type { Project, Snapshot, Task } from './types';
+import type { Note, Project, Snapshot, Task } from './types';
 
 interface Store {
   data: Snapshot | null;
@@ -9,6 +9,8 @@ interface Store {
   deleteProject(id: string): void;
   saveTask(t: Task): void;
   deleteTask(id: string): void;
+  saveNote(n: Note): void;
+  deleteNote(id: string): void;
   toast: string | null;
   showToast(msg: string): void;
 }
@@ -91,7 +93,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         ),
       deleteProject: (id) =>
         mutate(
-          (s) => ({ projects: s.projects.filter((x) => x.id !== id), tasks: s.tasks.filter((t) => t.project_id !== id) }),
+          (s) => ({ ...s, projects: s.projects.filter((x) => x.id !== id), tasks: s.tasks.filter((t) => t.project_id !== id) }),
           () => backend.deleteProject(id),
         ),
       saveTask: (t) => {
@@ -105,6 +107,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         mutate(
           (s) => ({ ...s, tasks: s.tasks.filter((x) => x.id !== id) }),
           () => backend.deleteTask(id),
+        ),
+      saveNote: (n) => {
+        const saved = { ...n, updated_at: new Date().toISOString() };
+        mutate(
+          (s) => ({ ...s, notes: [...s.notes.filter((x) => x.id !== n.id), saved] }),
+          () => backend.saveNote(saved),
+        );
+      },
+      deleteNote: (id) =>
+        mutate(
+          (s) => ({ ...s, notes: s.notes.filter((x) => x.id !== id) }),
+          () => backend.deleteNote(id),
         ),
     }),
     [data, loadError, toast, showToast, mutate],

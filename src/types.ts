@@ -24,9 +24,20 @@ export interface Task {
   updated_at: string;
 }
 
+// 日々のメモ：ペアの2人で共有。author は書いた人
+export interface Note {
+  id: string;
+  author: Person;
+  date: string; // YYYY-MM-DD
+  body: string;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Snapshot {
   projects: Project[];
   tasks: Task[];
+  notes: Note[];
 }
 
 // 絞り込みは端末ごとに「自分から見て」で持つ

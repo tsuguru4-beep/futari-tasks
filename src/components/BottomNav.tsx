@@ -1,18 +1,24 @@
 import { href, type Route } from '../router';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
+
+const TABS: { to: Route; icon: IconName; label: string; match: Route['name'][] }[] = [
+  { to: { name: 'home' }, icon: 'home', label: 'ホーム', match: ['home', 'review'] },
+  { to: { name: 'projects' }, icon: 'folder', label: 'プロジェクト', match: ['projects', 'project'] },
+  { to: { name: 'notes' }, icon: 'book', label: 'メモ', match: ['notes'] },
+];
 
 export function BottomNav({ route }: { route: Route }) {
-  const onProjects = route.name === 'projects' || route.name === 'project';
   return (
     <nav className="bottom-nav">
-      <a href={href({ name: 'home' })} className={onProjects ? '' : 'on'} aria-current={onProjects ? undefined : 'page'}>
-        <Icon name="home" />
-        <span>ホーム</span>
-      </a>
-      <a href={href({ name: 'projects' })} className={onProjects ? 'on' : ''} aria-current={onProjects ? 'page' : undefined}>
-        <Icon name="folder" />
-        <span>プロジェクト</span>
-      </a>
+      {TABS.map((t) => {
+        const on = t.match.includes(route.name);
+        return (
+          <a key={t.label} href={href(t.to)} className={on ? 'on' : ''} aria-current={on ? 'page' : undefined}>
+            <Icon name={t.icon} />
+            <span>{t.label}</span>
+          </a>
+        );
+      })}
     </nav>
   );
 }

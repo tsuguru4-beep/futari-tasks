@@ -39,6 +39,7 @@
 
 - `supabase/002_canceled.sql`：「やめた」の列を追加
 - `supabase/003_pairs.sql`：複数ペア対応。旧共有アカウント `futari@example.com` をペアID `numabe` に変え、既存データを numabe のものにする
+- `supabase/004_notes.sql`：日々のメモ（notes 表）を追加。ペアの2人で共有、author に書いた人
 
 無料プランは1週間アクセスがないと一時停止する。止まったら Supabase の画面から再開できる（データは消えない）。
 

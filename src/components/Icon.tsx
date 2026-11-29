@@ -9,6 +9,8 @@ const PATHS = {
   folder: 'M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z',
   memo: 'M6 4h12v16H6zM9 9h6M9 13h6M9 17h3',
   close: 'M6 6l12 12M18 6L6 18',
+  book: 'M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0zM12 5.5c2.5-1.5 5.5-1.5 8 0v14c-2.5-1.5-5.5-1.5-8 0z',
+  search: 'M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM15.5 15.5L20 20',
 };
 
 export type IconName = keyof typeof PATHS;

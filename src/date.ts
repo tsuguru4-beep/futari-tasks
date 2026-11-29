@@ -42,3 +42,18 @@ export function dueInfo(due: string, today: string): { text: string; tone: DueTo
 }
 
 export const isLocalToday = (iso: string | null, today: string) => !!iso && toDateStr(new Date(iso)) === today;
+
+export function fmtYMD(s: string): string {
+  const d = parse(s);
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日（${WEEKDAY[d.getDay()]}）`;
+}
+
+export function fmtDayW(s: string): string {
+  const d = parse(s);
+  return `${d.getDate()}日（${WEEKDAY[d.getDay()]}）`;
+}
+
+export const fmtYM = (ym: string) => `${Number(ym.slice(0, 4))}年${Number(ym.slice(5, 7))}月`;
+
+// n年前の同じ日付（YYYY-MM-DD の年だけ引く）
+export const yearsAgo = (s: string, n: number) => `${Number(s.slice(0, 4)) - n}${s.slice(4)}`;

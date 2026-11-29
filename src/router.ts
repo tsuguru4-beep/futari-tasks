@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react';
 
-export type Route = { name: 'home' } | { name: 'review' } | { name: 'projects' } | { name: 'project'; id: string };
+export type Route =
+  | { name: 'home' }
+  | { name: 'review' }
+  | { name: 'projects' }
+  | { name: 'project'; id: string }
+  | { name: 'notes' };
 
 function parse(hash: string): Route {
   const m = hash.match(/^#\/p\/([\w-]+)/);
   if (m) return { name: 'project', id: m[1] };
   if (hash.startsWith('#/projects')) return { name: 'projects' };
   if (hash.startsWith('#/review')) return { name: 'review' };
+  if (hash.startsWith('#/notes')) return { name: 'notes' };
   return { name: 'home' };
 }
 
