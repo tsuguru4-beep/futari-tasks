@@ -50,9 +50,15 @@ export function Home() {
           <h1>ホーム</h1>
           <p className="sub">{fmtLong(today)}</p>
         </div>
-        <button type="button" className="icon-btn" onClick={() => setSettings(true)} aria-label="設定">
-          <Icon name="gear" />
-        </button>
+        <div className="head-actions">
+          <a href={href({ name: 'notes' })} className="head-btn" aria-label="日々のメモ">
+            <Icon name="book" size={20} />
+            <span>メモ</span>
+          </a>
+          <button type="button" className="icon-btn" onClick={() => setSettings(true)} aria-label="設定">
+            <Icon name="gear" />
+          </button>
+        </div>
       </header>
 
       <FilterChips value={filter} onChange={setFilter} />

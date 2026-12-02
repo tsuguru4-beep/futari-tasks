@@ -2,9 +2,9 @@ import { href, type Route } from '../router';
 import { Icon, type IconName } from './Icon';
 
 const TABS: { to: Route; icon: IconName; label: string; match: Route['name'][] }[] = [
-  { to: { name: 'home' }, icon: 'home', label: 'ホーム', match: ['home', 'review'] },
+  // メモはホームから開くので、ホームのタブを光らせる
+  { to: { name: 'home' }, icon: 'home', label: 'ホーム', match: ['home', 'review', 'notes'] },
   { to: { name: 'projects' }, icon: 'folder', label: 'プロジェクト', match: ['projects', 'project'] },
-  { to: { name: 'notes' }, icon: 'book', label: 'メモ', match: ['notes'] },
 ];
 
 export function BottomNav({ route }: { route: Route }) {

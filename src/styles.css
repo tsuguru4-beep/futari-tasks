@@ -525,7 +525,33 @@ h1, h2 { margin: 0; }
 }
 .search-count { margin-bottom: 12px; }
 .note-pick { background: var(--accent-soft); border-radius: 14px; padding: 14px 16px 8px; margin-bottom: 20px; }
-.note-pick-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.note-pick-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.note-pick-label { flex: 1; }
+.note-pick-hide {
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  width: 36px;
+  height: 36px;
+  margin: -6px -10px -6px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pick-show { padding: 0; margin: -4px 0 12px; }
+.head-actions { display: flex; align-items: center; gap: 4px; }
+.head-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 20px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+}
 .note-pick-label { font-weight: 700; color: var(--accent); font-size: 14px; }
 .note-pick-date { border: 0; background: transparent; color: var(--text-2); font-size: 13px; padding: 4px 0; text-decoration: underline; }
 .note-pick .note-body { font-size: 17px; }

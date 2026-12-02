@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon';
 import { NoteSheet } from '../components/NoteSheet';
 import { addDays, fmtDayW, fmtYM, fmtYMD, todayStr, yearsAgo } from '../date';
 import { getLocal, setLocal } from '../local';
+import { href } from '../router';
 import { partnerOf, PERSON_NAME } from '../people';
 import { useSession } from '../session';
 import { useStore } from '../store';
@@ -11,6 +12,7 @@ import type { Note, Person } from '../types';
 
 type Who = 'all' | 'me' | 'partner';
 const WHO_KEY = 'futari.notes.who';
+const PICK_KEY = 'futari.notes.showPick';
 
 // 新しい日付が上。同じ日は書いた順
 const sortNotes = (ns: Note[]) =>
@@ -27,6 +29,12 @@ export function Notes() {
     setLocal(WHO_KEY, w);
   };
   const [seed, setSeed] = useState(() => Math.random());
+  // あの日のメモを出すかどうか（この端末に記憶）
+  const [showPick, setShowPickState] = useState(() => getLocal(PICK_KEY, true));
+  const setShowPick = (v: boolean) => {
+    setShowPickState(v);
+    setLocal(PICK_KEY, v);
+  };
 
   const today = todayStr();
   const all = data!.notes;
@@ -59,7 +67,10 @@ export function Notes() {
   return (
     <>
       <header className="page-head">
-        <div>
+        <a href={href({ name: 'home' })} className="icon-btn" aria-label="ホームに戻る">
+          <Icon name="back" />
+        </a>
+        <div className="grow">
           <h1>日々のメモ</h1>
           <p className="sub">{days ? `${days}日分の記録` : '心に残った言葉を残しておく場所'}</p>
         </div>
@@ -84,12 +95,20 @@ export function Notes() {
         </div>
       )}
 
-      {!q && pick && (
+      {!q && pick && !showPick && (
+        <button type="button" className="link-btn pick-show" onClick={() => setShowPick(true)}>
+          {pick.label}を表示
+        </button>
+      )}
+      {!q && pick && showPick && (
         <section className="note-pick" aria-label="ふりかえり">
           <div className="note-pick-head">
             <span className="note-pick-label">{pick.label}</span>
             <button type="button" className="note-pick-date" onClick={() => setEditing(pick.note)}>
               {fmtYMD(pick.note.date)}
+            </button>
+            <button type="button" className="note-pick-hide" onClick={() => setShowPick(false)} aria-label="隠す">
+              <Icon name="close" size={18} />
             </button>
           </div>
           <p className="note-body">{pick.note.body}</p>
